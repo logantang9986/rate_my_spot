@@ -1,0 +1,116 @@
+.adminLayout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--rms-background, #f3f4f6);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background-color: var(--rms-surface, #eef0f5);
+  // Soft neumorphic shadow for the header bottom
+  box-shadow: 0 4px 10px rgba(174, 174, 192, 0.2);
+  z-index: 10;
+}
+
+.welcomeText {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--rms-text-primary, #2d3748);
+}
+
+.logoutButton {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  background-color: var(--rms-surface, #eef0f5);
+  color: #e53e3e; // Red text to indicate leave/destructive action
+  border: none;
+  transition: all 0.3s ease;
+  
+  // Outer Neumorphic Button
+  box-shadow: 
+    4px 4px 8px rgba(174, 174, 192, 0.4), 
+    -4px -4px 8px #ffffff;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 
+      6px 6px 12px rgba(174, 174, 192, 0.5), 
+      -6px -6px 12px #ffffff;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 
+      inset 3px 3px 6px rgba(174, 174, 192, 0.4), 
+      inset -3px -3px 6px #ffffff;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.bodyArea {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 240px;
+  background-color: var(--rms-surface, #eef0f5);
+  box-shadow: 2px 0 10px rgba(174, 174, 192, 0.2);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.navMenu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.navItem {
+  padding: 12px 16px;
+  text-decoration: none;
+  color: var(--rms-text-secondary, #718096);
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    color: var(--rms-primary, #3182ce);
+    background-color: rgba(49, 130, 206, 0.05);
+  }
+
+  &.active {
+    color: var(--rms-primary, #3182ce);
+    box-shadow: 
+      inset 4px 4px 8px rgba(174, 174, 192, 0.4), 
+      inset -4px -4px 8px #ffffff;
+  }
+}
+
+.navItemDisabled {
+  padding: 12px 16px;
+  color: #a0aec0;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: not-allowed;
+}
+
+.mainContent {
+  flex: 1;
+  padding: 32px;
+  overflow-y: auto;
+  position: relative;
+}

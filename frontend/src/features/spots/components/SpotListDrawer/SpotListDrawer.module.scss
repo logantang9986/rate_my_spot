@@ -1,0 +1,194 @@
+@keyframes slideIn {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOut {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(-100%); opacity: 0; }
+}
+
+.drawerContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 100vh;
+  background: white;
+  border-right: 1px solid #eee;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+  z-index: 201;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  &.open { animation: slideIn 0.3s ease forwards; }
+  &.close { animation: slideOut 0.3s ease forwards; }
+}
+
+.drawerHeader {
+  padding: 16px;
+  font-weight: bold;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.categoryTitleText {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+}
+.closeBtnIcon {
+  cursor: pointer;
+  color: #999;
+  font-size: 16px;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.viewCategories, .viewSpotList {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.categoryList {
+  overflow-y: auto;
+  flex: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.catItem {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  border-bottom: 1px solid #f9f9f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  &:hover {
+    background: #f5f5f5;
+  }
+}
+
+.categoryInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.categoryName {
+  font-size: 14px;
+  color: #333;
+}
+.categoryIcon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, #ff2442 0%, #ff7ea5 100%);
+}
+
+.catArrow {
+  font-size: 16px;
+  color: #999;
+  font-family: monospace;
+}
+
+.backRow {
+  padding: 10px 16px;
+  background: #fafafa;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+  color: #666;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.spotListControls {
+  padding: 10px 16px;
+  border-bottom: 1px solid #eee;
+  background: white;
+  flex-shrink: 0;
+}
+
+.miniSearch {
+  width: 100%;
+  padding: 6px 10px;
+  background: #f5f5f5;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 12px;
+  margin-bottom: 8px;
+  outline: none;
+
+  &:focus {
+    border-color: #ddd;
+    background: #fff;
+  }
+}
+
+.sortRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: #666;
+}
+
+.sortSelect {
+  border: none;
+  background: transparent;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+  font-size: 11px;
+  outline: none;
+}
+
+.spotListItem {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover {
+    background: #f0f8ff;
+  }
+}
+
+.spotItemName {
+  font-weight: 500;
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: #333;
+}
+
+.spotItemMeta {
+  font-size: 11px;
+  color: #999;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.spotDistance {
+  background: #f5f5f5;
+  padding: 2px 4px;
+  border-radius: 4px;
+  color: #666;
+}
